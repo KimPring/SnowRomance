@@ -1,0 +1,6 @@
+title: SnowRomance
+exclude:
+  - README.md
+  - "*.csv"
+  - "**/*.csv"
+  - "**/*_private_backup.html"
