@@ -11,7 +11,7 @@ layout: null
 <meta name="description" content="SnowRomance의 경기별 스코어, 선수 기록과 피드백 · SnowRomance 試合結果・個人成績">
 <title>SnowRomance · 경기 리포트 / 試合レポート</title>
 <link rel="icon" href="./assets/ball.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/index.css?v=2">
+<link rel="stylesheet" href="./assets/index.css?v=3">
 <script defer src="./assets/games.js?v=1"></script>
 </head>
 <body>
@@ -66,6 +66,14 @@ layout: null
         {% if file.name == '20261220.html' %}<a href="{{ url }}#review"><span lang="ko">영상 복기</span><span lang="ja">映像</span></a>{% endif %}
         <a href="{{ url }}#innings"><span lang="ko">타석 기록</span><span lang="ja">打席記録</span></a>
       </nav>
+      <nav class="more" aria-label="심층 분석 · 詳細分析">
+        <a href="{{ url }}#approach"><span lang="ko">코스·선구안</span><span lang="ja">選球眼</span></a>
+        <a href="{{ url }}#quality"><span lang="ko">상황별 타격</span><span lang="ja">状況別打撃</span></a>
+        <a href="{{ url }}#vr"><span lang="ko">VR 스윙</span><span lang="ja">VRスイング</span></a>
+        <a href="{{ url }}#battery"><span lang="ko">배터리</span><span lang="ja">配球</span></a>
+        <a href="{{ url }}#field"><span lang="ko">수비·주루</span><span lang="ja">守備・走塁</span></a>
+        <a href="{{ url }}#form"><span lang="ko">누적 기록</span><span lang="ja">累計成績</span></a>
+      </nav>
     </article>
   {% endfor %}
   </div>
@@ -82,6 +90,14 @@ layout: null
         <a data-part="pitching"><span lang="ko">투수 분석</span><span lang="ja">投手分析</span></a>
         <a data-part="review"><span lang="ko">영상 복기</span><span lang="ja">映像</span></a>
         <a data-part="innings"><span lang="ko">타석 기록</span><span lang="ja">打席記録</span></a>
+      </nav>
+      <nav class="more" aria-label="심층 분석 · 詳細分析">
+        <a data-part="approach"><span lang="ko">코스·선구안</span><span lang="ja">選球眼</span></a>
+        <a data-part="quality"><span lang="ko">상황별 타격</span><span lang="ja">状況別打撃</span></a>
+        <a data-part="vr"><span lang="ko">VR 스윙</span><span lang="ja">VRスイング</span></a>
+        <a data-part="battery"><span lang="ko">배터리</span><span lang="ja">配球</span></a>
+        <a data-part="field"><span lang="ko">수비·주루</span><span lang="ja">守備・走塁</span></a>
+        <a data-part="form"><span lang="ko">누적 기록</span><span lang="ja">累計成績</span></a>
       </nav>
     </article>
   </template>
