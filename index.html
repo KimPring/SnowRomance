@@ -12,11 +12,20 @@ layout: null
 <title>SnowRomance · 경기 리포트 / 試合レポート</title>
 <link rel="icon" href="./assets/ball.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/index.css?v=3">
+<style>
+.section-title{gap:9px;flex-wrap:wrap}
+.section-title .sort{margin-left:6px}
+.section-title .swing-menu{order:2;color:#fff;background:#007866;border-color:#007866}
+.section-title .swing-menu:hover{background:#005f51;border-color:#005f51}
+@media(max-width:610px){.section-title .sort{display:none}.section-title h2{margin-right:auto}.section-title{gap:6px}.section-title .owner{padding-inline:9px}}
+@media(max-width:389px){.section-title h2{width:100%;margin-bottom:4px}.section-title .owner{flex:1;justify-content:center}.section-title .sort{display:none}}
+</style>
 <script defer src="./assets/games.js?v=1"></script>
 </head>
 <body>
 <input class="radio" type="radio" id="ko" name="language" checked>
 <input class="radio" type="radio" id="ja" name="language">
+<script>if(new URLSearchParams(location.search).get('lang')==='ja')document.getElementById('ja').checked=true;</script>
 <header><div class="wrap">
   <div class="brand"><img src="./assets/ball.svg" width="45" height="40" alt="">DUGOUT</div>
   <div class="switch"><label lang="ko" for="ko">한국어</label><label lang="ja" for="ja">日本語</label></div>
@@ -29,6 +38,8 @@ layout: null
   </div>
   <div class="section-title">
     <h2><span lang="ko">경기 목록</span><span lang="ja">試合一覧</span></h2>
+    <a class="owner swing-menu" href="./swing_lab.html" lang="ko"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><path d="M4 20l6-6 8-11q2-2 4 1t-1 4L10 16l-4 6m-3-3 4 4M2 12q6 0 9-7"/></svg>스윙 분석</a>
+    <a class="owner swing-menu" href="./swing_lab.html?lang=ja" lang="ja"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><path d="M4 20l6-6 8-11q2-2 4 1t-1 4L10 16l-4 6m-3-3 4 4M2 12q6 0 9-7"/></svg>スイング分析</a>
     <a class="owner" referrerpolicy="no-referrer" href="https://dugout-wbd-recap.prettyhyacinth32.chatgpt.site/?publish=1"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg><span lang="ko">관리자 분석</span><span lang="ja">管理者用の分析</span></a>
     <span class="sort"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M4 5h12M4 10h8M4 15h4"/></svg><span lang="ko">최신순</span><span lang="ja">新着順</span></span>
   </div>
