@@ -68,3 +68,10 @@ footer{text-align:center;padding:8px 0 30px;line-height:1.75;overflow-wrap:anywh
  .main{padding-inline:3%}.score{gap:3px}.score b{font-size:22px}
  .vs{font-size:13px;gap:6px}
 }
+.owner{display:inline-flex;align-items:center;gap:6px;border:1px solid #cedbdc;min-height:42px;border-radius:11px;padding:7px 13px;background:white;color:var(--green);font-size:15px;font-weight:650;order:3}
+.owner:hover{background:#e6f6f2;border-color:#80c7bc}
+.sort{margin-right:auto;margin-left:16px}
+@media(max-width:520px){.sort{display:none}.owner{font-size:14px;padding:6px 10px}}
+.sync{font-size:.94rem;color:#53647c}
+#offline{background:#fff8e6;border-radius:10px;padding:10px 16px;margin-bottom:12px;color:#754609}
+#retry{margin-left:8px;border:0;background:transparent;text-decoration:underline;color:inherit;font:inherit;font-weight:700;cursor:pointer}
