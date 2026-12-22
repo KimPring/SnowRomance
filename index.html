@@ -44,17 +44,23 @@ layout: null
     {% assign prefix = file.path | slice: 0, 9 %}
     {% assign suffix = file.name | slice: -10, 10 %}
     {% unless prefix == '/reports/' %}{% continue %}{% endunless %}
-    {% unless suffix == '_team.html' or file.name == '20261220.html' %}{% continue %}{% endunless %}
+    {% unless suffix == '_team.html' or file.name == '20261220.html' or file.name == '20261217.html' %}{% continue %}{% endunless %}
     {% assign parts = file.name | split: '_vs_' %}
     {% assign opponent = parts | last | remove: '_team.html' | replace: '_', ' ' %}
     {% capture date %}{{ file.name | slice: 0, 4 }}.{{ file.name | slice: 4, 2 }}.{{ file.name | slice: 6, 2 }}{% endcapture %}
     {% capture url %}./reports/{{ file.name | uri_escape | escape }}{% endcapture %}
-    {% if file.name == '20261220.html' %}{% assign opponent = 'Zero/One Misfit' %}{% endif %}
-    <article class="game" data-match="{% if file.name == '20261220.html' %}202612202133{% else %}{{ file.name | slice: 0, 12 | escape }}{% endif %}">
+    {% assign start = file.name | slice: 8, 4 %}
+    {% assign final = '' %}
+    {% if file.name == '20261220.html' %}
+      {% assign opponent = 'Zero/One Misfit' %}{% assign start = '2133' %}{% assign final = '1-3' %}
+    {% elsif file.name == '20261217.html' %}
+      {% assign opponent = 'JPN' %}{% assign start = '2151' %}{% assign final = '6-9' %}
+    {% endif %}
+    <article class="game" data-match="{{ file.name | slice: 0, 8 | escape }}{{ start | escape }}">
       <a class="main" href="{{ url }}">
-        <div class="date">{{ date | escape }}<span class="when">{% if file.name == '20261220.html' %}21:33{% else %}{{ file.name | slice: 8, 2 | escape }}:{{ file.name | slice: 10, 2 | escape }}{% endif %}</span></div>
+        <div class="date">{{ date | escape }}<span class="when">{{ start | slice: 0, 2 | escape }}:{{ start | slice: 2, 2 | escape }}</span></div>
         <div class="vs"><span class="team">SnowRomance</span>
-          {% if file.name == '20261220.html' %}<span class="score"><b>1</b><i>–</i><b>3</b></span>{% else %}<span class="score">vs</span>{% endif %}
+          {% if final != '' %}{% assign runs = final | split: '-' %}<span class="score"><b>{{ runs[0] }}</b><i>–</i><b>{{ runs[1] }}</b></span>{% else %}<span class="score">vs</span>{% endif %}
           <span class="team">{{ opponent | escape }}</span>
         </div>
         <span class="go"><span lang="ko">리포트 보기</span><span lang="ja">レポートを開く</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></span>
@@ -63,7 +69,7 @@ layout: null
         <a href="{{ url }}#summary"><span lang="ko">경기 요약</span><span lang="ja">試合概要</span></a>
         <a href="{{ url }}#batting"><span lang="ko">타자 분석</span><span lang="ja">打者分析</span></a>
         <a href="{{ url }}#pitching"><span lang="ko">투수 분석</span><span lang="ja">投手分析</span></a>
-        {% if file.name == '20261220.html' %}<a href="{{ url }}#review"><span lang="ko">영상 복기</span><span lang="ja">映像</span></a>{% endif %}
+        {% if final != '' %}<a href="{{ url }}#review"><span lang="ko">영상 복기</span><span lang="ja">映像</span></a>{% endif %}
         <a href="{{ url }}#innings"><span lang="ko">타석 기록</span><span lang="ja">打席記録</span></a>
       </nav>
       <nav class="more" aria-label="심층 분석 · 詳細分析">
